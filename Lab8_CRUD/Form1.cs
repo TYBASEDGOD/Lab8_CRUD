@@ -24,9 +24,43 @@ namespace Lab8_CRUD
 
         private void Form1_Load(object sender, EventArgs e)
         {
+            InitSearchBox();
             LoadStudents("Готово");
         }
+        private void InitSearchBox()
+        {
+            Label labelSearch = new Label
+            {
+                AutoSize = true,
+                Location = new Point(18, 16),
+                Text = "Поиск по ФИО:"
+            };
 
+            TextBox textBoxSearch = new TextBox
+            {
+                Location = new Point(125, 12),
+                Size = new Size(320, 23)
+            };
+
+            textBoxSearch.TextChanged += (s, args) =>
+            {
+                if (studentsTable == null || studentsTable.Columns.Count == 0)
+                    return;
+
+                string text = textBoxSearch.Text.Trim()
+                    .Replace("'", "''").Replace("[", "[[]")
+                    .Replace("%", "[%]").Replace("*", "[*]");
+
+                studentsTable.DefaultView.RowFilter = string.IsNullOrEmpty(text)
+                    ? string.Empty
+                    : $"FullName LIKE '%{text}%'";
+
+                labelStatus.Text = $"Показано: {studentsTable.DefaultView.Count} | Всего студентов: {studentsTable.Rows.Count}";
+            };
+
+            this.Controls.Add(labelSearch);
+            this.Controls.Add(textBoxSearch);
+        }
         // READ: загрузка всех студентов из БД и обновление счётчика в статус-баре
         private void LoadStudents(string statusMessage = "Готово", int? selectId = null)
         {
