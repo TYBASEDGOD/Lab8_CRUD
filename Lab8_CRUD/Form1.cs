@@ -373,7 +373,7 @@ namespace Lab8_CRUD
             using (SaveFileDialog saveDialog = new SaveFileDialog())
             {
                 saveDialog.Filter = "CSV-файлы (*.csv)|*.csv|Все файлы (*.*)|*.*";
-                saveDialog.FileName = "students_export.csv";
+                saveDialog.FileName = $"students_export_{DateTime.Now:yyyy-MM-dd}.csv";
 
                 if (saveDialog.ShowDialog() != DialogResult.OK)
                     return;
